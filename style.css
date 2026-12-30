@@ -10,7 +10,7 @@ body {
 }
 
 .container {
-  max-width: 600px;
+  max-width: 700px;
   margin: auto;
   padding: 30px;
   background: white;
@@ -21,18 +21,29 @@ body {
 h1 {
   text-align: center;
   color: #1f2937;
+  margin-bottom: 30px;
 }
 
 form {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 input {
   flex: 1;
+  min-width: 150px;
   padding: 12px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
+}
+
+select {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
 }
 
 button {
@@ -44,10 +55,22 @@ button {
   cursor: pointer;
 }
 
+button:hover {
+  background: #1d4ed8;
+}
+
+#task-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
 li {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 12px;
   padding: 12px;
   background: #f9fafb;
@@ -57,4 +80,45 @@ li {
 .completed {
   text-decoration: line-through;
   color: gray;
+}
+
+.priority {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.priority-high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.priority-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority-low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+#task-count {
+  margin-top: 20px;
+  color: #4b5563;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  form {
+    flex-direction: column;
+  }
+
+  form input,
+  form select,
+  form button {
+    width: 100%;
+  }
 }
