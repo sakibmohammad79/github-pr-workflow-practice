@@ -47,7 +47,9 @@ function renderTasks() {
     taskList.appendChild(li);
   });
 
-  taskCount.textContent = `Total tasks: ${tasks.length}`;
+  const completedCount = tasks.filter((task) => task.completed).length;
+
+  taskCount.textContent = `Total tasks: ${tasks.length} | Completed: ${completedCount}`;
 }
 
 // Add new task
